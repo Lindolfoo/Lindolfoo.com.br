@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henrique Lindolfo | Desenvolvedor Back-end Java</title>
+<meta name="description" content="Henrique Rodrigues Lindolfo, desenvolvedor back-end Java em Sorocaba, SP. Sistemas completos com Java, SQL, APIs REST e testes automatizados.">
+<meta property="og:title" content="Henrique Lindolfo | Desenvolvedor Back-end Java">
+<meta property="og:description" content="Sistemas completos com Java, SQL, APIs REST e testes automatizados. Projetos, currículo e contato.">
+<meta property="og:url" content="https://lindolfoo.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/212139836?v=4&s=600">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151a18'/%3E%3Ctext x='32' y='45' font-family='Impact,Arial' font-size='36' text-anchor='middle' fill='%232f7d57'%3EHL%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --bg:#f4f4ef; --bg-alt:#e9ebe5; --ink:#151a18; --ink-soft:#4a524e; --line:#d6d9d2;
+  --green:#2f7d57; --green-dark:#1f5c40; --green-tint:#cfe6d8; --white:#fff;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.005em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(244,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:var(--display);font-size:22px;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--green)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink-soft)}
+.nav ul a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--green);border-color:var(--green)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(52px,8vw,104px);margin:14px 0 22px}
+.hero h1 .g{color:var(--green)}
+.hero p.lead{font-size:19px;color:var(--ink-soft);max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:24px;max-width:540px}
+.stats b{display:block;font-family:var(--display);font-size:38px;font-weight:400;line-height:1}
+.stats span{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.photo{position:relative;justify-self:end;width:100%;max-width:380px}
+.photo::before{content:"";position:absolute;inset:24px -24px -24px 24px;background:var(--green-dark);border-radius:6px}
+.photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#cfd3cc}
+.badge{position:absolute;left:-28px;bottom:48px;background:var(--white);border-radius:10px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.badge b{font-family:var(--display);font-weight:400;font-size:20px;display:block}
+.badge span{font-size:12px;color:var(--ink-soft)}
+
+/* about */
+.about{background:var(--ink);color:#e9ece8;padding:96px 0}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about .eyebrow{color:#8fd1ad}
+.about h2{font-size:clamp(42px,5.5vw,68px);color:#fff;margin-top:14px}
+.about p{color:#c3c9c5;margin-bottom:18px}
+.facts{list-style:none;margin-top:28px;border-top:1px solid #2d3431}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #2d3431;font-size:15px}
+.facts li span{color:#8e9692}
+.facts li b{color:#fff;text-align:right;font-weight:600}
+
+/* skills */
+.skills{padding:96px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.section-head h2{font-size:clamp(42px,5.5vw,68px);margin-top:12px}
+.section-head p{color:var(--ink-soft);max-width:380px;font-size:16px}
+.skill-list{list-style:none;border-top:2px solid var(--ink)}
+.skill-list li{display:grid;grid-template-columns:70px 1fr 1.25fr;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.skill-list .n{font-family:var(--display);color:var(--green);font-size:20px}
+.skill-list h3{font-size:28px}
+.skill-list p{font-size:15px;color:var(--ink-soft)}
+.tag-study{display:inline-block;margin-left:10px;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--green-tint);color:var(--green-dark);padding:3px 8px;border-radius:999px;vertical-align:middle}
+
+/* projects */
+.projects{background:var(--bg-alt);padding:96px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{padding:22px 24px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.card .top.g1{background:var(--green-dark)} .card .top.g2{background:var(--ink)} .card .top.g3{background:var(--green)} .card .top.g4{background:#3a4440}
+.card .kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.card .top h3{font-size:36px;margin-top:14px}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card .body p{font-size:15px;color:var(--ink-soft)}
+.card ul.points{list-style:none;display:flex;flex-direction:column;gap:6px}
+.card ul.points li{font-size:14.5px;padding-left:18px;position:relative}
+.card ul.points li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:700;background:var(--green-tint);color:var(--green-dark);padding:4px 10px;border-radius:999px}
+.card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.note{font-size:14px;color:var(--ink-soft);font-style:italic}
+
+/* contact */
+.contact{padding:96px 0}
+.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(46px,6vw,76px);margin:14px 0 20px}
+.contact p.lead{color:var(--ink-soft);font-size:18px;max-width:460px}
+.contact-box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px}
+.contact-box dl{display:flex;flex-direction:column;gap:18px}
+.contact-box dt{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.contact-box dd a{font-weight:600;font-size:17px;text-decoration:none;border-bottom:2px solid var(--green-tint)}
+.contact-box dd a:hover{border-color:var(--green)}
+.contact-box .btn{margin-top:24px;width:100%;justify-content:center}
+
+footer{background:var(--ink);color:#aab1ad;padding:26px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .logo{color:#fff;font-size:18px}
+
+/* menu mobile */
+.nav-acoes{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-radius:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+.nav.aberto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.aberto .menu-btn span:nth-child(2){opacity:0}
+.nav.aberto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.so-mobile{display:none}
+
+/* responsive */
+html,body{overflow-x:clip}
+a{overflow-wrap:anywhere}
+@media (max-width:1024px){
+  .hero .wrap{gap:40px}
+  .about .wrap,.contact .wrap{gap:40px}
+  .skill-list li{grid-template-columns:56px 1fr 1.25fr}
+}
+@media (max-width:900px){
+  .menu-btn{display:flex}
+  .nav ul{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(21,26,24,.08);padding:8px 24px 16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .nav.aberto ul{visibility:visible;opacity:1;transform:none}
+  .nav ul li{border-bottom:1px solid var(--line)}
+  .nav ul li:last-child{border-bottom:0}
+  .nav ul a{display:block;padding:14px 0;font-size:16px}
+  .nav ul a::after{display:none}
+  .hero{padding:44px 0 64px}
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}
+  .photo{justify-self:center;max-width:240px;margin-right:24px}
+  .grid{grid-template-columns:1fr}
+  .skill-list li{grid-template-columns:44px 1fr;gap:6px 14px}
+  .skill-list li p{grid-column:2}
+  .about,.skills,.projects,.contact{padding:72px 0}
+  .section-head{margin-bottom:32px;gap:16px}
+}
+@media (max-width:600px){
+  .grid{gap:16px}
+  .card .top{min-height:110px}
+  .card .top h3{font-size:30px}
+  .contact-box{padding:22px}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav ul{padding:8px 18px 16px}
+  .hero h1{font-size:clamp(38px,12.5vw,60px)}
+  .hero p.lead{font-size:17px}
+  .hero .ctas .btn{flex:1 1 100%;justify-content:center}
+  .stats{gap:12px}
+  .stats b{font-size:30px}
+  .stats span{font-size:12px}
+  .badge{left:-12px;bottom:32px}
+  .nav .btn{display:none}
+  .so-mobile{display:block}
+  .about,.skills,.projects,.contact{padding:56px 0}
+  .skill-list h3{font-size:24px}
+  .facts li{flex-direction:column;gap:2px}
+  .facts li b{text-align:left}
+  .card .top,.card .body{padding-left:18px;padding-right:18px}
+  .logo{font-size:20px}
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+  .photo{max-width:180px}
+}
+/* animações */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.on{opacity:1;transform:none}
+.js .grid .card.reveal:nth-child(2),.js .stats>div:nth-child(2){transition-delay:.12s}
+.js .grid .card.reveal:nth-child(3),.js .stats>div:nth-child(3){transition-delay:.24s}
+.js .grid .card.reveal:nth-child(4){transition-delay:.36s}
+.js .hero h1 .l{display:inline-block;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero h1 .l:nth-of-type(2){animation-delay:.12s}.js .hero h1 .l:nth-of-type(3){animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.photo::before{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.badge{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.card{transition:transform .3s,box-shadow .3s}
+.card .top h3{transition:letter-spacing .3s}
+.skill-list li{transition:background .25s,padding .25s}
+.skill-list .n{transition:transform .25s}
+@media (hover:hover){
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(21,26,24,.12)}
+  .card:hover .top h3{letter-spacing:.03em}
+  .skill-list li:hover{background:var(--white);padding-left:12px}
+  .skill-list li:hover .n{transform:translateX(6px)}
+  .photo:hover::before{transform:translate(10px,10px)}
+}
+header.nav{transition:box-shadow .3s}
+header.nav.scrolled{box-shadow:0 6px 20px rgba(21,26,24,.08)}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--green);transition:right .3s}
+.nav ul a:hover::after,.nav ul a.ativo::after{right:0}
+.nav ul a.ativo{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .hero h1 .l{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo">HENRIQUE<span>.</span>LINDOLFO</a>
+    <nav aria-label="Seções">
+      <ul id="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li class="so-mobile"><a href="curriculo.pdf" download>Baixar currículo (PDF)</a></li>
+      </ul>
+    </nav>
+    <div class="nav-acoes">
+      <a href="curriculo.pdf" class="btn btn-dark btn-sm" download>Baixar currículo</a>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Sorocaba, SP · Aberto a vagas júnior</p>
+      <h1><span class="l">Desenvolvedor</span><br><span class="l g">back-end</span><br><span class="l">Java.</span></h1>
+      <p class="lead">Sou o Henrique. Construo sistemas completos, do banco de dados à publicação, com Java, SQL, APIs REST e testes automatizados.</p>
+      <div class="ctas">
+        <a href="#projetos" class="btn btn-dark">Ver projetos</a>
+        <a href="curriculo.pdf" class="btn btn-ghost" download>Baixar currículo (PDF)</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="3">3</b><span>sistemas completos publicados ou em implantação</span></div>
+        <div><b data-count="184">184</b><span>testes automatizados no sistema da barbearia</span></div>
+        <div><b data-count="1">1</b><span>cliente real atendido como freelancer</span></div>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="https://avatars.githubusercontent.com/u/212139836?v=4&s=760" alt="Foto de Henrique Rodrigues Lindolfo" width="380" height="475">
+      <div class="badge"><b>Java · SQL · APIs</b><span>Formado em ADS pela UNIP</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Sobre mim</p>
+      <h2>Do cabo de fibra ao código.</h2>
+    </div>
+    <div>
+      <p>Desde 2024 trabalho em campo em um provedor de internet por fibra óptica. Foi resolvendo problema de cliente, todo dia, que aprendi a entender a necessidade de quem usa o sistema antes de pensar na tecnologia.</p>
+      <p>Me formei em Análise e Desenvolvimento de Sistemas pela UNIP e, nesse caminho, construí sistemas de verdade: agendamento com WhatsApp para barbearias, ordens de serviço para oficina mecânica e uma plataforma para fotógrafos com foco em segurança.</p>
+      <p>Hoje meu foco é back-end com Java. Busco minha primeira vaga como desenvolvedor júnior para crescer em um time que leva código a sério.</p>
+      <ul class="facts">
+        <li><span>Foco</span><b>Back-end com Java</b></li>
+        <li><span>Localização</span><b>Sorocaba e região, SP</b></li>
+        <li><span>Formação</span><b>Tecnólogo em ADS, UNIP (2026)</b></li>
+        <li><span>Disponibilidade</span><b>Vagas júnior: presencial, híbrido ou remoto</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="habilidades">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Habilidades</p>
+        <h2>O que eu uso nos projetos</h2>
+      </div>
+      <p>Cada item abaixo aparece em pelo menos um projeto meu. O que ainda estou estudando está marcado.</p>
+    </div>
+    <ol class="skill-list">
+      <li><span class="n">01</span><h3>Java</h3><p>Orientação a objetos, coleções, exceções e acesso a banco com JDBC.</p></li>
+      <li><span class="n">02</span><h3>SQL e bancos relacionais</h3><p>MySQL e PostgreSQL: modelagem, constraints, transações e consultas com joins.</p></li>
+      <li><span class="n">03</span><h3>APIs REST e segurança</h3><p>Autenticação JWT, isolamento multi-tenant, rate limiting e tratamento de erros padronizado.</p></li>
+      <li><span class="n">04</span><h3>Testes automatizados</h3><p>Testes de regras de negócio, segurança e integração; integração contínua no GitHub Actions.</p></li>
+      <li><span class="n">05</span><h3>Git, Docker e Linux</h3><p>Commits no padrão Conventional Commits, ambientes com Docker Compose e desenvolvimento em Ubuntu.</p></li>
+      <li><span class="n">06</span><h3>Spring Boot <span class="tag-study">Em estudo</span></h3><p>Spring Web, Spring Data JPA e JUnit 5, aplicados no próximo projeto.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="projects" id="projetos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Projetos</p>
+        <h2>Sistemas que eu construí</h2>
+      </div>
+      <p>Projetos reais, com código aberto no GitHub sempre que possível.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="top g1"><span class="kicker">Java · Em implantação</span><h3>Barbearia</h3></div>
+        <div class="body">
+          <p>Sistema de agendamento para barbearias, com lembretes e reativação de clientes pelo WhatsApp.</p>
+          <ul class="points">
+            <li>Vários estabelecimentos no mesmo sistema, com dados isolados (multi-tenant)</li>
+            <li>Integração com a API do WhatsApp da Meta</li>
+            <li>Painel do proprietário com tema claro e escuro</li>
+            <li>184 testes automatizados</li>
+          </ul>
+          <div class="tags"><span>Java</span><span>API do WhatsApp</span><span>Multi-tenant</span><span>Testes</span></div>
+          <p class="note">Código em preparação para publicação no GitHub.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="top g2"><span class="kicker">Java · Código aberto</span><h3>Oficina mecânica</h3></div>
+        <div class="body">
+          <p>Sistema web de ordens de serviço em Java puro, sem frameworks, com todo o acesso a dados em JDBC.</p>
+          <ul class="points">
+            <li>Clientes, veículos, serviços e ordens de serviço com CRUD completo</li>
+            <li>Login com perfis de acesso e dashboard de indicadores</li>
+            <li>Regras de negócio garantidas no banco: chaves, constraints e transações</li>
+            <li>Ambiente pronto com Docker e Maven Wrapper</li>
+          </ul>
+          <div class="tags"><span>Java 21</span><span>JDBC</span><span>MySQL</span><span>Docker</span></div>
+          <div class="links"><a class="btn btn-dark btn-sm" href="https://github.com/Lindolfoo/OficinaMecanica" target="_blank" rel="noopener">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="top g3"><span class="kicker">C# · Código aberto</span><h3>ClickManager</h3></div>
+        <div class="body">
+          <p>Plataforma SaaS para fotógrafos autônomos: clientes, ensaios, contratos, pagamentos e galeria.</p>
+          <ul class="points">
+            <li>API REST com autenticação JWT e dados isolados por fotógrafo</li>
+            <li>Auditoria de segurança: falhas IDOR corrigidas e rate limiting</li>
+            <li>Migração de SQL Server para PostgreSQL</li>
+            <li>94 testes automatizados e CI no GitHub Actions</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>PostgreSQL</span><span>JWT</span><span>Docker</span></div>
+          <div class="links"><a class="btn btn-dark btn-sm" href="https://github.com/Lindolfoo/ClickManager" target="_blank" rel="noopener">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="top g4"><span class="kicker">Freelance · Cliente real</span><h3>Lava-rápido</h3></div>
+        <div class="body">
+          <p>Landing page para a Marquinho Lavagens Leves e Pesadas, um lava-rápido da região, feita sob encomenda.</p>
+          <ul class="points">
+            <li>Levantamento do que o cliente precisava e entrega do site pronto</li>
+            <li>Página responsiva, pensada para quem acessa pelo celular</li>
+          </ul>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="links"><a class="btn btn-dark btn-sm" href="https://github.com/Lindolfoo/LavaRapido_Marquinhos" target="_blank" rel="noopener">Ver código</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Contato</p>
+      <h2>Vamos conversar?</h2>
+      <p class="lead">Se você procura um desenvolvedor júnior que já entrega sistemas completos e quer continuar crescendo, me chame. Respondo rápido.</p>
+    </div>
+    <div class="contact-box">
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:hrlindolfo08@gmail.com">hrlindolfo08@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/lindolfoo/" target="_blank" rel="noopener">linkedin.com/in/lindolfoo</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Lindolfoo" target="_blank" rel="noopener">github.com/Lindolfoo</a></dd></div>
+      </dl>
+      <a href="curriculo.pdf" class="btn btn-dark" download>Baixar currículo (PDF)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">HENRIQUE LINDOLFO</span>
+    <span>© 2026 Henrique Rodrigues Lindolfo · Site em HTML e CSS, publicado no GitHub Pages</span>
+  </div>
+</footer>
+<script>
+{
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // elementos que aparecem ao rolar a página
+  document.querySelectorAll('.about .wrap>div, .section-head, .skill-list li, .card, .contact .wrap>div')
+    .forEach(el => el.classList.add('reveal'));
+  const revelar = new IntersectionObserver(itens => itens.forEach(i => {
+    if (i.isIntersecting) { i.target.classList.add('on'); revelar.unobserve(i.target); }
+  }), {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el => revelar.observe(el));
+
+  // contadores dos números do topo
+  const contar = el => {
+    const fim = +el.dataset.count, dur = 1200, t0 = performance.now();
+    const passo = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  if (!calmo) document.querySelectorAll('[data-count]').forEach(contar);
+
+  // menu mobile
+  const botao = document.querySelector('.menu-btn');
+  const cabecalho = document.querySelector('header.nav');
+  const fecharMenu = () => {
+    cabecalho.classList.remove('aberto');
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-label', 'Abrir menu');
+  };
+  botao.addEventListener('click', () => {
+    const aberto = cabecalho.classList.toggle('aberto');
+    botao.setAttribute('aria-expanded', aberto);
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  });
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', fecharMenu));
+  addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
+  document.addEventListener('click', e => { if (!cabecalho.contains(e.target)) fecharMenu(); });
+  matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) fecharMenu(); });
+
+  // sombra no menu ao rolar e item ativo
+  const menu = document.querySelector('header.nav');
+  addEventListener('scroll', () => menu.classList.toggle('scrolled', scrollY > 10), {passive: true});
+  const links = [...document.querySelectorAll('.nav ul a')];
+  const secoes = new IntersectionObserver(itens => itens.forEach(i => {
+    if (i.isIntersecting) links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + i.target.id));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s => secoes.observe(s));
+}
+</script>
+</body>
+</html>
